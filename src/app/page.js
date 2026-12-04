@@ -1,69 +1,239 @@
-import Image from "next/image";
+import Link from "next/link";
+import HeroSlider from "./components/HeroSlider";
+
+const NEW_ARRIVALS = [
+  {
+    id: "na-1",
+    title: "The Midnight Library",
+    author: "Matt Haig",
+    category: "Fiction",
+    copies: 4,
+    tag: "New Arrival",
+  },
+  {
+    id: "na-2",
+    title: "Atomic Habits",
+    author: "James Clear",
+    category: "Self-Growth",
+    copies: 6,
+    tag: "Trending",
+  },
+  {
+    id: "na-3",
+    title: "The Psychology of Money",
+    author: "Morgan Housel",
+    category: "Finance",
+    copies: 3,
+    tag: "New Arrival",
+  },
+  {
+    id: "na-4",
+    title: "Project Hail Mary",
+    author: "Andy Weir",
+    category: "Sci-Fi",
+    copies: 5,
+    tag: "Fresh Stock",
+  },
+];
+
+const CURATED_ZONES = [
+  {
+    name: "Late-Night Fiction",
+    desc: "Atmospheric stories, character-driven mysteries, and reflective novels.",
+    count: "120+ Titles",
+  },
+  {
+    name: "Minds & Habits",
+    desc: "Practical psychology, focus, and daily systems for steady growth.",
+    count: "85+ Titles",
+  },
+  {
+    name: "Sci-Fi & Cosmos",
+    desc: "Speculative worlds, orbital voyages, and big-idea engineering.",
+    count: "64+ Titles",
+  },
+];
+
+const EXPERIENCE_PILLARS = [
+  {
+    step: "01",
+    title: "Curate & Discover",
+    desc: "Browse fresh releases, check real-time copy counts, and spot books that match your reading mood.",
+  },
+  {
+    step: "02",
+    title: "Borrow Without Friction",
+    desc: "Reserve available copies cleanly and keep track of active borrows from a single organized view.",
+  },
+  {
+    step: "03",
+    title: "Own Your Shelf",
+    desc: "Add new titles, edit details anytime, and maintain a personal library that stays in sync.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="w-full">
+      {/* Swiper.js Hero Slider */}
+      <HeroSlider />
+
+      {/* New Arrivals Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              Fresh on the Shelf
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
+              New Arrivals
+            </h2>
+          </div>
+
+          <Link
+            href="/books"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 hover:text-amber-600 dark:text-amber-400 dark:hover:text-amber-300 transition-colors"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <span>View All Books</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
-      </main>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {NEW_ARRIVALS.map((book) => (
+            <article
+              key={book.id}
+              className="group rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/70 p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-amber-500/40 transition-all"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="inline-block rounded-md bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
+                    {book.category}
+                  </span>
+                  <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
+                    {book.tag}
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                  {book.title}
+                </h3>
+                <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+                  by {book.author}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between text-xs">
+                <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                  {book.copies} copies available
+                </span>
+                <Link
+                  href="/books"
+                  className="font-semibold text-stone-800 dark:text-stone-200 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                >
+                  Details →
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Extra Section 1: Curated Reading Zones */}
+      <section className="border-y border-stone-200/80 dark:border-stone-800/80 bg-stone-100/70 dark:bg-stone-900/40 py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              Curated Collections
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
+              Reading Zones by Mood
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-stone-600 dark:text-stone-400">
+              Pick a space that fits how you want to read today—quiet
+              storytelling, sharp non-fiction, or imaginative escapes.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CURATED_ZONES.map((zone) => (
+              <div
+                key={zone.name}
+                className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 flex flex-col justify-between shadow-xs"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-stone-100 dark:bg-stone-800 px-3 py-1 text-xs font-semibold text-stone-700 dark:text-stone-300 mb-4">
+                    {zone.count}
+                  </span>
+                  <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100">
+                    {zone.name}
+                  </h3>
+                  <p className="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                    {zone.desc}
+                  </p>
+                </div>
+
+                <div className="mt-6">
+                  <Link
+                    href="/books"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 hover:text-amber-600 dark:text-amber-400 dark:hover:text-amber-300"
+                  >
+                    <span>Explore Zone</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Extra Section 2: Reader Workflow & Spotlight Banner */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/80 p-6 sm:p-10 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-stone-200/80 dark:border-stone-800">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                Why BookNook
+              </p>
+              <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
+                Built for Unhurried Reading & Clean Tracking
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/add-book"
+                className="inline-flex items-center justify-center rounded-xl bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 text-sm font-semibold transition-colors"
+              >
+                Contribute a Book
+              </Link>
+              <Link
+                href="/my-borrows"
+                className="inline-flex items-center justify-center rounded-xl border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 px-5 py-2.5 text-sm font-medium transition-colors"
+              >
+                Track Borrows
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+            {EXPERIENCE_PILLARS.map((item) => (
+              <div key={item.step} className="space-y-2">
+                <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">
+                  STEP {item.step}
+                </span>
+                <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
