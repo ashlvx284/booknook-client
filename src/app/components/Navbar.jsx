@@ -47,6 +47,10 @@ export default function Navbar() {
       if (authClient?.signOut) {
         await authClient.signOut();
       }
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("booknook_token");
+        localStorage.removeItem("token");
+      }
       await refreshSession();
       setMenuOpen(false);
       router.push("/login");
@@ -61,9 +65,13 @@ export default function Navbar() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/books", label: "All Books" },
-    { href: "/add-book", label: "Add Book" },
-    { href: "/my-books", label: "My Books" },
-    { href: "/my-borrows", label: "My Borrows" },
+    ...(user
+      ? [
+          { href: "/add-book", label: "Add Book" },
+          { href: "/my-books", label: "My Books" },
+          { href: "/my-borrows", label: "My Borrows" },
+        ]
+      : []),
   ];
 
   return (

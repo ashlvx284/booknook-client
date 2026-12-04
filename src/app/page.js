@@ -1,37 +1,39 @@
 import Link from "next/link";
 import HeroSlider from "./components/HeroSlider";
 
-const NEW_ARRIVALS = [
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+const FALLBACK_ARRIVALS = [
   {
-    id: "na-1",
+    _id: null,
     title: "The Midnight Library",
     author: "Matt Haig",
     category: "Fiction",
-    copies: 4,
+    totalCopies: 4,
     tag: "New Arrival",
   },
   {
-    id: "na-2",
+    _id: null,
     title: "Atomic Habits",
     author: "James Clear",
     category: "Self-Growth",
-    copies: 6,
+    totalCopies: 6,
     tag: "Trending",
   },
   {
-    id: "na-3",
+    _id: null,
     title: "The Psychology of Money",
     author: "Morgan Housel",
     category: "Finance",
-    copies: 3,
+    totalCopies: 3,
     tag: "New Arrival",
   },
   {
-    id: "na-4",
+    _id: null,
     title: "Project Hail Mary",
     author: "Andy Weir",
     category: "Sci-Fi",
-    copies: 5,
+    totalCopies: 5,
     tag: "Fresh Stock",
   },
 ];
@@ -72,7 +74,22 @@ const EXPERIENCE_PILLARS = [
   },
 ];
 
-export default function Home() {
+async function getLatestBooks() {
+  try {
+    const res = await fetch(`${API_URL}/books`, { cache: "no-store" });
+    if (!res.ok) return [];
+    const data = await res.json();
+    if (!data?.success || !Array.isArray(data.books)) return [];
+    return data.books.slice(0, 4);
+  } catch {
+    return [];
+  }
+}
+
+export default async function Home() {
+  const liveBooks = await getLatestBooks();
+  const displayBooks = liveBooks.length > 0 ? liveBooks : FALLBACK_ARRIVALS;
+
   return (
     <div className="w-full">
       {/* Swiper.js Hero Slider */}
@@ -100,42 +117,53 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {NEW_ARRIVALS.map((book) => (
-            <article
-              key={book.id}
-              className="group rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/70 p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-amber-500/40 transition-all"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-block rounded-md bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
-                    {book.category}
-                  </span>
-                  <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
-                    {book.tag}
-                  </span>
+          {displayBooks.map((book, idx) => {
+            const copies = Number(book.totalCopies ?? book.copies ?? 0);
+            const detailsHref = book._id ? `/books/${book._id}` : "/books";
+
+            return (
+              <article
+                key={book._id || `${book.title}-${idx}`}
+                className="group rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/70 p-5 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-amber-500/40 transition-all"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="inline-block rounded-md bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
+                      {book.category || "General"}
+                    </span>
+                    <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
+                      {book.tag || (copies > 0 ? "Available" : "Out of Stock")}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors line-clamp-1">
+                    {book.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-stone-600 dark:text-stone-400 line-clamp-1">
+                    by {book.author}
+                  </p>
                 </div>
 
-                <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                  {book.title}
-                </h3>
-                <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-                  by {book.author}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between text-xs">
-                <span className="font-medium text-emerald-700 dark:text-emerald-400">
-                  {book.copies} copies available
-                </span>
-                <Link
-                  href="/books"
-                  className="font-semibold text-stone-800 dark:text-stone-200 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
-                >
-                  Details →
-                </Link>
-              </div>
-            </article>
-          ))}
+                <div className="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between text-xs">
+                  <span
+                    className={`font-medium ${
+                      copies > 0
+                        ? "text-emerald-700 dark:text-emerald-400"
+                        : "text-rose-600 dark:text-rose-400"
+                    }`}
+                  >
+                    {copies} copies available
+                  </span>
+                  <Link
+                    href={detailsHref}
+                    className="font-semibold text-stone-800 dark:text-stone-200 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                  >
+                    Details →
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
