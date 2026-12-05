@@ -4,7 +4,7 @@ BookNook is an online library and reading platform where users can explore books
 
 ## Live Site
 
-- *Client Live URL:* [https://booknook-client-lilac-beta.vercel.app/](https://booknook-client-lilac-beta.vercel.app/)
+- *Client Live URL:* https://booknook-client-ashiq19.vercel.app
 
 ## Key Features
 
